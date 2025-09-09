@@ -1,22 +1,45 @@
 import { makeMove } from '@/redux/actions';
-import { selectBoard } from '@/redux/selectors';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectWinnerLine } from '../../redux/selectors';
-import FieldLayout from './FieldLayout';
+import { selectBoard, selectWinnerLine } from '@/redux/selectors';
+import PropTypes from 'prop-types';
+import { Component } from 'react';
+import { connect } from 'react-redux';
+import styles from './Field.module.css';
 
-const Field = () => {
-	const board = useSelector(selectBoard);
-	const winnerLine = useSelector(selectWinnerLine);
+class FieldContainer extends Component {
+	render() {
+		const { board, winnerLine, onClick } = this.props;
 
-	const dispatch = useDispatch();
+		return (
+			<div className={styles.root}>
+				{board.map((item, index) => (
+					<div
+						key={index}
+						className={`${styles.fieldItem} ${styles[`${item}_fieldItem`]} ${
+							winnerLine?.includes(index) && styles.winner
+						}`}
+						onClick={() => onClick(index)}
+					>
+						{item}
+					</div>
+				))}
+			</div>
+		);
+	}
+}
 
-	const onClick = (index) => {
-		dispatch(makeMove(index));
-	};
+const mapStateToProps = (state) => ({
+	board: selectBoard(state),
+	winnerLine: selectWinnerLine(state),
+});
 
-	return <FieldLayout board={board} onClick={onClick} winnerLine={winnerLine} />;
+const mapDispatchToProps = (dispatch) => ({
+	onClick: (index) => dispatch(makeMove(index)),
+});
+
+FieldContainer.propTypes = {
+	board: PropTypes.arrayOf(PropTypes.string).isRequired,
+	winnerLine: PropTypes.arrayOf(PropTypes.number),
+	onClick: PropTypes.func.isRequired,
 };
 
-Field.displayName = 'Field';
-
-export default Field;
+export const Field = connect(mapStateToProps, mapDispatchToProps)(FieldContainer);
