@@ -3,20 +3,20 @@ import { selectBoard, selectWinnerLine } from '@/redux/selectors';
 import PropTypes from 'prop-types';
 import { Component } from 'react';
 import { connect } from 'react-redux';
-import styles from './Field.module.css';
 
 class FieldContainer extends Component {
 	render() {
 		const { board, winnerLine, onClick } = this.props;
 
 		return (
-			<div className={styles.root}>
+			<div className="grid grid-cols-3 gap-9 mt-6">
 				{board.map((item, index) => (
 					<div
 						key={index}
-						className={`${styles.fieldItem} ${styles[`${item}_fieldItem`]} ${
-							winnerLine?.includes(index) && styles.winner
-						}`}
+						className={`aspect-square bg-[#43115b] flex items-center justify-center text-2xl border border-[#b23eeb] cursor-pointer rounded-xl font-cursive ${
+							winnerLine?.includes(index) && '!text-[#ff00dd]'
+						}
+						${item === 'X' ? 'text-[#48d2fe]' : 'text-[#e2be00]'}`}
 						onClick={() => onClick(index)}
 					>
 						{item}

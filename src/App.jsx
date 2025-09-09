@@ -2,7 +2,6 @@ import { RESET_GAME } from '@/redux/actions';
 import PropTypes from 'prop-types';
 import { Component } from 'react';
 import { connect } from 'react-redux';
-import styles from './App.module.css';
 import { Field } from './components/field/Field';
 import { Info } from './components/information/Info';
 import { selectCurrentPlayer, selectIsDraw, selectWinner } from './redux/selectors';
@@ -18,14 +17,17 @@ class AppContainer extends Component {
 				: `Next player: ${currentPlayer}`;
 
 		return (
-			<div className={styles.rootContainer}>
-				<p className={styles.rootParagraph}>
-					Tic <span style={{ color: '#e2be00' }}>Tac</span> toe
+			<div className="absolute top-0 left-0 w-full h-full flex justify-center bg-[#5a1e76] ">
+				<p className="absolute top-0 left-24 text-6xl text-cyan-400 font-cursive">
+					Tic <span className="text-[#e2be00]">Tac</span> toe
 				</p>
-				<div className={styles.container}>
+				<div className="w-[400px] text-center h-max mt-16 d-flex flex-direction-column px-12 py-6 bg-[#2b0040] rounded-[23px] border-[#b23eeb]">
 					<Info text={status} currentPlayer={currentPlayer} />
 					<Field />
-					<button className={styles.button} onClick={startNewGame}>
+					<button
+						className="mt-9 p-4 rounded-[16px] font-cursive font-bold text-2xl bg-[#e2be00] text-black cursor-pointer border border-[#4a4735] hover:bg-[#ffea7a]"
+						onClick={startNewGame}
+					>
 						Start new game
 					</button>
 				</div>

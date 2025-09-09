@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+
+.font-cursive {
+	font-family: 'Pacifico', cursive;
+}
